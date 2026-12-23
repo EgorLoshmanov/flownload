@@ -3,60 +3,73 @@ import FlownloadCore
 import FlownloadUI
 import SwiftUI
 
-// Инструмент разработчика: снимает окно приложения на двух языках и в двух темах.
-// Запуск: scripts/snapshots.sh, снимки появляются в build/snapshots/. В само приложение он не входит.
+// Инструмент разработчика: снимает все состояния окна на двух языках и в двух темах.
 //
-// Окна открываются позади остальных и не мешают работать за компьютером.
+// Все снимки: scripts/snapshots.sh. Только часть: scripts/snapshots.sh card error. Они появляются в build/snapshots/.
+// Окна открываются позади остальных и не мешают работать за компьютером. В само приложение инструмент не входит.
 
 let folder = URL(filePath: CommandLine.arguments.dropFirst().first ?? "build/snapshots")
-let screens: [(name: String, view: AnyView)] = [
-    ("start", AnyView(MainScreen())),
-]
+let filters = CommandLine.arguments.dropFirst(2).prefix { !$0.hasPrefix("-") }
 
-/// Снимает собственное окно вместе с заголовком и системными эффектами. Разрешение на запись экрана для этого не нужно.
-/// Функция убрана из набора SDK, но в системе осталась, поэтому ищем её по имени.
-func picture(of window: NSWindow) -> CGImage? {
-    typealias Capture = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
-    guard let address = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CGWindowListCreateImage") else { return nil }
-    let onlyThisWindow: UInt32 = 8
-    let withoutShadow: UInt32 = 1
-    return unsafeBitCast(address, to: Capture.self)(.null, onlyThisWindow, UInt32(window.windowNumber), withoutShadow)?
-        .takeRetainedValue()
+/// Язык системных надписей выбирается при запуске, поэтому для каждого языка инструмент запускает сам себя ещё раз.
+func takeSnapshotsInEveryLanguage() throws {
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    if filters.isEmpty {
+        for file in try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) where file.pathExtension == "png" {
+            try FileManager.default.removeItem(at: file)
+        }
+    }
+    let copies = try AppLanguage.allCases.map { language in
+        try Process.run(
+            URL(filePath: CommandLine.arguments[0]),
+            arguments: [folder.path] + filters + ["-SnapshotLanguage", language.rawValue, "-AppleLanguages", "(\(language.rawValue))"]
+        )
+    }
+    copies.forEach { $0.waitUntilExit() }
+    exit(copies.allSatisfy { $0.terminationStatus == 0 } ? 0 : 1)
 }
 
-func takeSnapshots() async throws {
-    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    let themes: [(name: String, appearance: NSAppearance.Name)] = [("light", .aqua), ("dark", .darkAqua)]
-    for screen in screens {
-        for language in AppLanguage.allCases {
-            for theme in themes {
-                let window = NSWindow(contentViewController: NSHostingController(
-                    rootView: screen.view.environment(\.appLanguage, language)
-                ))
-                window.title = "Flownload"
-                window.styleMask = [.titled, .closable, .miniaturizable]
-                window.appearance = NSAppearance(named: theme.appearance)
-                window.orderBack(nil)
-                try await Task.sleep(for: .milliseconds(400))
-                let file = folder.appending(path: "\(screen.name)-\(language.rawValue)-\(theme.name).png")
-                guard let image = picture(of: window),
-                      let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
-                else {
-                    print("Не удалось снять \(file.lastPathComponent)")
-                    exit(1)
-                }
-                try data.write(to: file)
-                print(file.path)
-                window.orderOut(nil)
+func takeSnapshots(in language: AppLanguage) async throws {
+    for scene in Scene.all(in: language) where filters.isEmpty || filters.contains(where: scene.name.contains) {
+        for (theme, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
+            let model = ScreenModel(services: scene.services)
+            let window = ActiveWindow(contentViewController: NSHostingController(
+                rootView: MainScreen(model: model).environment(\.appLanguage, language)
+            ))
+            window.title = "Flownload"
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.titlebarAppearsTransparent = true
+            window.titlebarSeparatorStyle = .none
+            window.appearance = NSAppearance(named: appearance)
+            window.orderBack(nil)
+
+            await scene.prepare(model)
+            // Окно сжимается не сразу (см. ScreenChange), и обложка появляется чуть позже: ждём, пока всё успокоится.
+            try await Task.sleep(for: .seconds(NSEvent.doubleClickInterval + 0.4))
+            let file = folder.appending(path: "\(scene.name)-\(language.rawValue)-\(theme).png")
+            guard let picture = window.picture,
+                  let data = NSBitmapImageRep(cgImage: picture).representation(using: .png, properties: [:])
+            else {
+                print("Не удалось снять \(file.lastPathComponent)")
+                exit(1)
             }
+            try data.write(to: file)
+            print(file.path)
+            window.orderOut(nil)
         }
     }
 }
 
+guard let language = UserDefaults.standard.string(forKey: "SnapshotLanguage").flatMap(AppLanguage.init) else {
+    try takeSnapshotsInEveryLanguage()
+    exit(0)
+}
+SystemSetup.declareLanguages()
+SystemSetup.useOwnPasteboard()
 NSApplication.shared.setActivationPolicy(.accessory)
 Task {
     do {
-        try await takeSnapshots()
+        try await takeSnapshots(in: language)
         exit(0)
     } catch {
         print("Ошибка: \(error)")

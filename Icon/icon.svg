@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- Flownload, вариант 1: струи сходятся в стрелку -->
+<defs>
+<path id="base" d="M640.59 100C657.44 100 674.29 100 691.14 100.09C724.49 100.33 763.01 100.94 795.11 110.07A172.59 172.59 0 0 1 913.93 228.89C923.06 260.99 923.67 299.51 923.91 332.86C924 349.71 924 366.56 924 383.41L924 640.59C924 657.44 924 674.29 923.91 691.14C923.67 724.49 923.06 763.01 913.93 795.11A172.59 172.59 0 0 1 795.11 913.93C763.01 923.06 724.49 923.67 691.14 923.91C674.29 924 657.44 924 640.59 924L383.41 924C366.56 924 349.71 924 332.86 923.91C299.51 923.67 260.99 923.06 228.89 913.93A172.59 172.59 0 0 1 110.07 795.11C100.94 763.01 100.33 724.49 100.09 691.14C100 674.29 100 657.44 100 640.59L100 383.41C100 366.56 100 349.71 100.09 332.86C100.33 299.51 100.94 260.99 110.07 228.89A172.59 172.59 0 0 1 228.89 110.07C260.99 100.94 299.51 100.33 332.86 100.09C349.71 100 366.56 100 383.41 100Z"/>
+<clipPath id="clip"><use href="#base"/></clipPath>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.4"/><stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="0.75" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.1"/></linearGradient>
+<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924"><stop offset="0" stop-color="#1F7190"/><stop offset="1" stop-color="#0A2340"/></linearGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="512" cy="250" r="560"><stop offset="0" stop-color="#3FA6BD" stop-opacity="0.5"/><stop offset="1" stop-color="#3FA6BD" stop-opacity="0"/></radialGradient>
+<path id="flow" d="M163.7 84C196.3 131.7 243.2 168.1 284.5 207.9C310.5 233.1 335.2 259.9 354.6 290.6C375.4 323.6 389.1 360.1 400.4 397.3C412.4 436.6 423.1 476.8 426.5 517.8C427.8 533.8 428 549.9 428 566L596 566C596 513.7 595.4 450.7 611.2 400.7C618.3 378.5 629 357.8 642.4 338.8C658.4 316.1 677.6 296 697.4 276.8C711.8 262.8 726.6 249.3 741.1 235.5C770.9 207 808.1 171.1 815.7 128.8C818.4 113.7 816.8 98.7 812.6 84Z"/>
+<path id="tip" d="M428 548L596 548L596 556C596 567 605 576 616 576L677.9 576C709.6 576 725.8 613.9 703.9 636.9L539.5 809.2C524.5 824.9 499.5 824.9 484.5 809.2L320.1 636.9C298.2 613.9 314.4 576 346.1 576L408 576C419 576 428 567 428 556Z"/>
+<linearGradient id="s1" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="548"><stop offset="0" stop-color="#2E9AB0"/><stop offset="0.2" stop-color="#3EA2B6"/><stop offset="0.35" stop-color="#67B5C5"/><stop offset="0.5" stop-color="#9ED0DA"/><stop offset="0.62" stop-color="#C9E5EB"/><stop offset="0.74" stop-color="#E9F5F7"/><stop offset="0.86" stop-color="#FBFDFD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="s2" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="548"><stop offset="0" stop-color="#7FD3DC"/><stop offset="0.2" stop-color="#89D6DF"/><stop offset="0.35" stop-color="#A2DFE6"/><stop offset="0.5" stop-color="#C4EBEF"/><stop offset="0.62" stop-color="#DEF4F6"/><stop offset="0.74" stop-color="#F2FAFB"/><stop offset="0.86" stop-color="#FCFEFE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="s3" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="548"><stop offset="0" stop-color="#C9EBF1"/><stop offset="0.2" stop-color="#CDEDF2"/><stop offset="0.35" stop-color="#D8F0F5"/><stop offset="0.5" stop-color="#E6F6F9"/><stop offset="0.62" stop-color="#F1FAFB"/><stop offset="0.74" stop-color="#F9FDFE"/><stop offset="0.86" stop-color="#FEFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="s4" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="548"><stop offset="0" stop-color="#9AD5EE"/><stop offset="0.2" stop-color="#A2D8EF"/><stop offset="0.35" stop-color="#B5E0F3"/><stop offset="0.5" stop-color="#D0ECF7"/><stop offset="0.62" stop-color="#E5F4FB"/><stop offset="0.74" stop-color="#F5FBFD"/><stop offset="0.86" stop-color="#FDFEFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="s5" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="548"><stop offset="0" stop-color="#5BADDA"/><stop offset="0.2" stop-color="#68B3DD"/><stop offset="0.35" stop-color="#88C3E4"/><stop offset="0.5" stop-color="#B3D9EE"/><stop offset="0.62" stop-color="#D4EAF5"/><stop offset="0.74" stop-color="#EEF7FB"/><stop offset="0.86" stop-color="#FCFDFE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="s6" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="548"><stop offset="0" stop-color="#2F80B7"/><stop offset="0.2" stop-color="#3F8ABD"/><stop offset="0.35" stop-color="#68A3CB"/><stop offset="0.5" stop-color="#9EC4DE"/><stop offset="0.62" stop-color="#C9DEEC"/><stop offset="0.74" stop-color="#E9F2F8"/><stop offset="0.86" stop-color="#FBFCFE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="840"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9F0F7"/></linearGradient>
+</defs>
+
+<!-- тень значка -->
+<g transform="translate(0 10)" fill="#000" stroke="#000" stroke-linejoin="round">
+<use href="#base" stroke-width="47" opacity="0.0052"/>
+<use href="#base" stroke-width="40.5" opacity="0.0053"/>
+<use href="#base" stroke-width="36.3" opacity="0.0054"/>
+<use href="#base" stroke-width="33.1" opacity="0.0054"/>
+<use href="#base" stroke-width="30.5" opacity="0.0054"/>
+<use href="#base" stroke-width="28.3" opacity="0.0054"/>
+<use href="#base" stroke-width="26.3" opacity="0.0056"/>
+<use href="#base" stroke-width="24.3" opacity="0.0062"/>
+<use href="#base" stroke-width="22.3" opacity="0.0069"/>
+<use href="#base" stroke-width="20.3" opacity="0.0076"/>
+<use href="#base" stroke-width="18.3" opacity="0.0084"/>
+<use href="#base" stroke-width="16.3" opacity="0.0091"/>
+<use href="#base" stroke-width="14.2" opacity="0.0103"/>
+<use href="#base" stroke-width="12.1" opacity="0.0111"/>
+<use href="#base" stroke-width="10" opacity="0.0118"/>
+<use href="#base" stroke-width="7.9" opacity="0.0125"/>
+<use href="#base" stroke-width="5.8" opacity="0.0131"/>
+<use href="#base" stroke-width="3.7" opacity="0.0136"/>
+<use href="#base" stroke-width="1.7" opacity="0.0134"/>
+<use href="#base" stroke="none" transform="translate(0.2 0.2) scale(0.9996)" opacity="0.0136"/>
+<use href="#base" stroke="none" transform="translate(1.4 1.4) scale(0.9972)" opacity="0.0138"/>
+<use href="#base" stroke="none" transform="translate(2.7 2.7) scale(0.9948)" opacity="0.0139"/>
+<use href="#base" stroke="none" transform="translate(4 4) scale(0.9922)" opacity="0.0145"/>
+<use href="#base" stroke="none" transform="translate(5.3 5.3) scale(0.9897)" opacity="0.0143"/>
+<use href="#base" stroke="none" transform="translate(6.6 6.6) scale(0.9871)" opacity="0.0140"/>
+<use href="#base" stroke="none" transform="translate(7.9 7.9) scale(0.9846)" opacity="0.0136"/>
+<use href="#base" stroke="none" transform="translate(9.2 9.2) scale(0.9820)" opacity="0.0130"/>
+<use href="#base" stroke="none" transform="translate(10.4 10.4) scale(0.9796)" opacity="0.0118"/>
+<use href="#base" stroke="none" transform="translate(11.7 11.7) scale(0.9772)" opacity="0.0111"/>
+<use href="#base" stroke="none" transform="translate(12.9 12.9) scale(0.9748)" opacity="0.0104"/>
+<use href="#base" stroke="none" transform="translate(14.2 14.2) scale(0.9723)" opacity="0.0097"/>
+</g>
+
+<g clip-path="url(#clip)">
+<!-- фон -->
+<use href="#base" fill="url(#bg)"/>
+<use href="#base" fill="url(#glow)"/>
+<!-- тень под струями и стрелкой -->
+<g transform="translate(0 8)" fill="#04182C" stroke="#04182C" stroke-linejoin="round">
+  <g stroke-width="75" opacity="0.007"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="70" opacity="0.003"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="65" opacity="0.004"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="60" opacity="0.005"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="55" opacity="0.007"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="50" opacity="0.009"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="45" opacity="0.011"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="40" opacity="0.013"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="35" opacity="0.015"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="30" opacity="0.018"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="25" opacity="0.021"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="20" opacity="0.023"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="15" opacity="0.026"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="10" opacity="0.028"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke-width="5" opacity="0.029"><use href="#flow"/><use href="#tip"/></g>
+  <g stroke="none" opacity="0.015"><use href="#flow"/><use href="#tip"/></g>
+</g>
+<!-- струи: сверху разного цвета, книзу белеют -->
+<path d="M163.7 84C196.3 131.7 243.2 168.1 284.5 207.9C310.5 233.1 335.2 259.9 354.6 290.6C375.4 323.6 389.1 360.1 400.4 397.3C412.4 436.6 423.1 476.8 426.5 517.8C427.8 533.8 428 549.9 428 566L472.5 566C472.5 540.7 471.8 515.5 469 490.3C465.6 459.2 460.2 428.4 457.7 397.3C455.1 365.2 456.3 333 454.6 300.9C453.6 283.5 451.5 266.1 446.9 249.3C429.2 184.1 377.4 135.5 336.7 84Z" fill="url(#s1)"/>
+<path d="M313.5 84C355.5 137.5 410.6 186.4 432.5 252.7C438 269.5 441.2 286.8 443.1 304.3C446.5 335.2 446.9 366.4 450.2 397.3C453.7 429.6 459.8 461.5 463.3 493.7C466 517.7 466.6 541.8 466.6 566L506.1 566C506.1 543 505.7 520.1 504.2 497.1C501.7 460.5 497.1 423.8 500.4 387C503 358.7 510.4 331.5 518.3 304.3C523.9 285.1 529.7 265.7 532.4 245.8C541.6 179.4 508.9 134.1 470.5 84Z" fill="url(#s2)"/>
+<path d="M447 84C484.3 131.9 521 178.3 518 242.4C517.1 262.2 512.9 281.6 508.3 300.9C501.6 329.4 494.8 357.7 492.9 387C490.4 423.8 495.5 460.4 498.2 497.1C499.8 520.1 500.2 543 500.2 566L539.7 566C539.7 545.3 539.6 524.7 539 504C537.8 462.6 534.8 420.7 544.9 380.1C551.3 354.5 562.6 330.6 575.5 307.8C604.4 256.9 646.5 204.8 630.8 142.5C625.4 121.4 614.7 102.2 602.9 84Z" fill="url(#s3)"/>
+<path d="M579.9 84C592.3 102.2 603.8 121.4 610.3 142.5C629.8 205 593.1 255.1 565.6 307.8C553.6 330.8 543.1 354.7 537.3 380.1C528 420.8 531.6 462.7 533 504C533.7 524.7 533.8 545.3 533.8 566L549.8 566C549.8 546.5 549.7 527 549.4 507.5C548.7 466.1 546.3 423.9 557.1 383.5C564 357.7 576.1 333.8 590.2 311.2C600.5 294.8 611.8 279 622.7 263C647.1 227.3 672 187.8 665.2 142.5C662 121.4 652.7 102.1 641.8 84Z" fill="url(#s4)"/>
+<path d="M619.2 84C630.6 102.1 640.7 121.4 645.2 142.5C658.5 205.9 610.5 260.2 580.5 311.2C567.2 334 555.9 357.9 549.5 383.5C539.5 424.1 542.4 466.1 543.4 507.5C543.8 527 543.9 546.5 543.9 566L575 566C575 546.5 575 527 575.2 507.5C575.5 469.5 575.8 430.6 586.5 393.9C593.4 370.4 604.5 348.6 618.3 328.4C631.7 308.9 647.2 291 663 273.4C696.1 236.4 746 188.2 748.1 135.6C748.9 117.6 744 100.4 736.8 84Z" fill="url(#s5)"/>
+<path d="M715 84C723.3 101.3 729.3 119.7 728.9 139.1C728.1 190.6 683.6 236.5 652.1 273.4C637 291 622.2 309 609.4 328.4C596.1 348.7 585.4 370.5 579 393.9C568.9 430.7 569.2 469.5 569.2 507.5C569.1 527 569.1 546.5 569.1 566L596 566C596 513.7 595.4 450.7 611.2 400.7C618.3 378.5 629 357.8 642.4 338.8C658.4 316.1 677.6 296 697.4 276.8C711.8 262.8 726.6 249.3 741.1 235.5C770.9 207 808.1 171.1 815.7 128.8C818.4 113.7 816.8 98.7 812.6 84Z" fill="url(#s6)"/>
+<!-- стрелка -->
+<use href="#tip" fill="url(#ice)"/>
+</g>
+<!-- тонкая кромка -->
+<path d="M641.38 101.5C658.09 101.5 674.81 101.5 691.53 101.59C724.61 101.82 762.81 102.44 794.66 111.49A171.2 171.2 0 0 1 912.51 229.34C921.56 261.19 922.18 299.39 922.41 332.47C922.5 349.19 922.5 365.91 922.5 382.62L922.5 641.38C922.5 658.09 922.5 674.81 922.41 691.53C922.18 724.61 921.56 762.81 912.51 794.66A171.2 171.2 0 0 1 794.66 912.51C762.81 921.56 724.61 922.18 691.53 922.41C674.81 922.5 658.09 922.5 641.38 922.5L382.62 922.5C365.91 922.5 349.19 922.5 332.47 922.41C299.39 922.18 261.19 921.56 229.34 912.51A171.2 171.2 0 0 1 111.49 794.66C102.44 762.81 101.82 724.61 101.59 691.53C101.5 674.81 101.5 658.09 101.5 641.38L101.5 382.62C101.5 365.91 101.5 349.19 101.59 332.47C101.82 299.39 102.44 261.19 111.49 229.34A171.2 171.2 0 0 1 229.34 111.49C261.19 102.44 299.39 101.82 332.47 101.59C349.19 101.5 365.91 101.5 382.62 101.5Z" fill="none" stroke="url(#edge)" stroke-width="3"/>
+</svg>

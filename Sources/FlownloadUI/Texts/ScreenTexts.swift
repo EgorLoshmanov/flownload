@@ -22,8 +22,8 @@ enum ScreenTexts {
     static let approximateSize = Phrase(ru: "Примерный размер", en: "Approximate Size")
     static let unknownSize = Phrase(ru: "Размер неизвестен", en: "Size unknown")
     static let needsVLC = Phrase(
-        ru: "QuickTime не откроет видео в таком качестве. Понадобится бесплатный проигрыватель VLC.",
-        en: "QuickTime can’t open videos of this quality. You’ll need the free VLC player."
+        ru: "QuickTime может не открыть видео в таком качестве. Тогда понадобится бесплатный проигрыватель VLC.",
+        en: "QuickTime may not open videos of this quality. If it doesn’t, use the free VLC player."
     )
     static let convert = Phrase(ru: "Преобразовать для QuickTime", en: "Convert for QuickTime")
     static let convertTakesLonger = Phrase(ru: "Ждать придётся дольше", en: "This takes longer")

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Скачивает yt-dlp и Deno тех версий, что записаны в versions.txt, сверяет контрольные суммы
 # и раскладывает программы:
-#   downloads/helpers/yt-dlp/yt-dlp_macos (рядом его папка _internal)
+#   downloads/helpers/yt-dlp/yt-dlp_macos (рядом его папка _internal и version.txt с номером версии)
 #   downloads/helpers/deno
 # Архивы остаются в downloads/archives/, поэтому повторный запуск ничего не скачивает.
 #
@@ -75,5 +75,7 @@ while read -r name version url expected <&3 || [ -n "$name" ]; do
       mv -f "$work/$name/$(basename "$program")" "$program"
     fi
   fi
+  # По этому файлу приложение узнаёт версию, не запуская программу.
+  if [ "$name" = yt-dlp ]; then echo "$version" > "$helpers/yt-dlp/version.txt"; fi
   echo "$name $version: готово, $program"
 done 3< "$here/versions.txt"

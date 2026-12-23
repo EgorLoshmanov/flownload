@@ -188,6 +188,7 @@ private final class RunningProcess: @unchecked Sendable {
             _ = hasExited(waiting: true)
             signalFamily(SIGKILL)
         }
+        waitForHelpers()
         return .init(exitCode: releaseNumber(), output: output.text, errors: errors.text)
     }
 
@@ -198,6 +199,17 @@ private final class RunningProcess: @unchecked Sendable {
             if errno != EINTR { return true }
         }
         return info.si_pid == number
+    }
+
+    /// Ждёт, пока остановленные помощники исчезнут из списка процессов. Обычно на это уходят миллисекунды.
+    private func waitForHelpers() {
+        var family = [pid_t](repeating: 0, count: 64)
+        let deadline = Date(timeIntervalSinceNow: Self.patience)
+        while Date.now < deadline {
+            let count = proc_listpgrppids(number, &family, Int32(family.count * MemoryLayout<pid_t>.size))
+            if count <= 0 || family.prefix(Int(count)).allSatisfy({ $0 == number }) { return }
+            usleep(500)
+        }
     }
 
     /// Отпускает номер процесса и возвращает код завершения. Если программу остановил сигнал, это 128 плюс его номер.

@@ -17,7 +17,8 @@ public struct QualityOption: Identifiable, Equatable, Hashable, Sendable {
     public var videoFormatID: String
     /// Размер картинки без звука.
     public var videoBytes: Int64?
-    /// Откроет ли файл QuickTime без преобразования. Если нет, окно предупреждает о VLC и предлагает галочку.
+    /// Откроет ли QuickTime готовый файл. Если это не обещано, окно предупреждает о VLC и предлагает галочку.
+    /// До 1080p включительно это всегда так: редкий неподходящий формат служба преобразует сама, без вопроса.
     public var opensInQuickTime: Bool
 
     public var id: String { label }

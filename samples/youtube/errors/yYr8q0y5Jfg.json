@@ -1,0 +1,6 @@
+{
+  "case": "Платный фильм, №21",
+  "exitCode": 1,
+  "stderr": "ERROR: [youtube] yYr8q0y5Jfg: Video unavailable. This video is not available\n",
+  "stdout": null
+}

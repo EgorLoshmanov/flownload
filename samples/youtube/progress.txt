@@ -1,0 +1,72 @@
+# Ход загрузки «картинка + звук» в yt-dlp 2026.12.12: ролик VIp2uu8C4pE, форматы 299+140.
+# Строки с «#» добавлены вручную, остальные такие, как их вывел yt-dlp.
+
+# 1. Обычный вид: --newline --progress --progress-delta 0.5
+
+[youtube] Extracting URL: https://www.youtube.com/watch?v=VIp2uu8C4pE
+[youtube] VIp2uu8C4pE: Downloading webpage
+[youtube] VIp2uu8C4pE: Downloading tv samsung client config
+[youtube] VIp2uu8C4pE: Downloading player e03ac44d-tcl
+[youtube] VIp2uu8C4pE: Downloading tv samsung player API JSON
+[youtube] VIp2uu8C4pE: Downloading visionos player API JSON
+[youtube] [jsc:deno] Solving JS challenges using deno
+[youtube] VIp2uu8C4pE: Downloading m3u8 information
+[info] VIp2uu8C4pE: Downloading 1 format(s): 299+140
+[download] Destination: video.f299.mp4
+[download]   0.0% of   16.75MiB at   37.12KiB/s ETA 07:42
+[download]   0.0% of   16.75MiB at  108.98KiB/s ETA 02:37
+[download]   0.0% of   16.75MiB at  251.36KiB/s ETA 01:08
+[download]   0.1% of   16.75MiB at  533.35KiB/s ETA 00:32
+[download]   1.5% of   16.75MiB at  665.94KiB/s ETA 00:25
+[download]  23.9% of   16.75MiB at    4.12MiB/s ETA 00:03
+[download]  59.0% of   16.75MiB at    6.31MiB/s ETA 00:01
+[download]  59.0% of   16.75MiB at  189.22KiB/s ETA 00:37
+[download]  59.7% of   16.75MiB at  707.28KiB/s ETA 00:09
+[download]  64.9% of   16.75MiB at    1.48MiB/s ETA 00:03
+[download] 100.0% of   16.75MiB at    4.45MiB/s ETA 00:00
+[download] 100% of   16.75MiB in 00:00:05 at 3.12MiB/s
+[download] Destination: video.f140.m4a
+[download]   0.3% of  366.61KiB at  555.17KiB/s ETA 00:00
+[download] 100.0% of  366.61KiB at  945.45KiB/s ETA 00:00
+[download] 100% of  366.61KiB in 00:00:00 at 517.58KiB/s
+[Merger] Merging formats into "video.mp4"
+Deleting original file video.f299.mp4 (pass -k to keep)
+Deleting original file video.f140.m4a (pass -k to keep)
+
+# 2. Вид для приложения:
+#    --quiet --newline --progress --progress-delta 0.5
+#    --progress-template 'download:[progress] %(info.format_id)s %(progress.{status,downloaded_bytes,total_bytes,total_bytes_estimate,_percent,speed,eta})j'
+#    --progress-template 'postprocess:[postprocess] %(progress.{status,postprocessor})j'
+#    --print 'after_move:[done] %(filename)s'
+# Проценты — _percent, скорость — speed (байт в секунду), оставшееся время — eta (секунды).
+# speed и eta бывают не в каждой строке. Примерно каждые 10 МиБ скорость ненадолго падает, а eta подскакивает.
+
+# Приходит в stdout:
+
+[progress] 299 {"status": "downloading", "downloaded_bytes": 1024, "total_bytes": 17566992, "_percent": 0.005829114056635308, "speed": 62091.12496385821, "eta": 283}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 3072, "total_bytes": 17566992, "_percent": 0.017487342169905922, "speed": 179260.71799437937, "eta": 97}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 64512, "total_bytes": 17566992, "_percent": 0.3672341855680244, "speed": 325422.094796887, "eta": 53}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 1047552, "total_bytes": 17566992, "_percent": 5.96318367993792, "speed": 1390050.7184627461, "eta": 11}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 2096128, "total_bytes": 17566992, "_percent": 11.932196473932475, "speed": 1584935.6366347035, "eta": 9}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 3939211, "total_bytes": 17566992, "_percent": 22.423935754055105, "speed": 1914818.0085849126, "eta": 7}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 6447855, "total_bytes": 17566992, "_percent": 36.70437716371704, "speed": 2006655.3482081403, "eta": 5}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 8617943, "total_bytes": 17566992, "_percent": 49.05759050838072, "speed": 2213049.620505324, "eta": 4}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 10352895, "total_bytes": 17566992, "_percent": 58.933794698602924, "speed": 2480283.6449061274, "eta": 2}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 10353919, "total_bytes": 17566992, "_percent": 58.93962381265956, "speed": 154801.48841232655, "eta": 46}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 10355967, "total_bytes": 17566992, "_percent": 58.95128204077283, "speed": 444951.3739899164, "eta": 16}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 10360063, "total_bytes": 17566992, "_percent": 58.97459849699937, "speed": 1015598.7930952944, "eta": 7}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 10876159, "total_bytes": 17566992, "_percent": 61.91247198154357, "speed": 894259.1188057249, "eta": 7}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 12449023, "total_bytes": 17566992, "_percent": 70.8659911725354, "speed": 2200855.7437376054, "eta": 2}
+[progress] 299 {"status": "downloading", "downloaded_bytes": 17566992, "total_bytes": 17566992, "_percent": 100.0, "speed": 4171963.41893533, "eta": 0}
+[progress] 299 {"status": "finished", "downloaded_bytes": 17566992, "total_bytes": 17566992, "_percent": 100.0, "speed": 2400711.104023042}
+[progress] 140 {"status": "downloading", "downloaded_bytes": 1024, "total_bytes": 375404, "_percent": 0.2727727994374061}
+[progress] 140 {"status": "downloading", "downloaded_bytes": 261120, "total_bytes": 375404, "_percent": 69.55706385653856, "speed": 796143.6907590001, "eta": 0}
+[progress] 140 {"status": "finished", "downloaded_bytes": 375404, "total_bytes": 375404, "_percent": 100.0, "speed": 522057.90891364595}
+[done] video.mp4
+
+# Приходит в stderr. Склейка (Merger) идёт после последней строки [progress] и до строки [done]:
+
+[postprocess] {"status": "started", "postprocessor": "Merger"}
+[postprocess] {"status": "finished", "postprocessor": "Merger"}
+[postprocess] {"status": "started", "postprocessor": "MoveFiles"}
+[postprocess] {"status": "finished", "postprocessor": "MoveFiles"}

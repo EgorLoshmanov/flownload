@@ -1,0 +1,7 @@
+# Готовые программы для Flownload. Их скачивает fetch.sh.
+# Суммы взяты из официальных файлов рядом с архивами: SHA2-256SUMS у yt-dlp (его подпись проверена
+# ключом public.key из репозитория yt-dlp) и deno-aarch64-apple-darwin.zip.sha256sum у Deno.
+#
+# Название  Версия  Адрес  SHA-256
+yt-dlp 2026.12.12 https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos.zip 29148ce37b511c90c7df1972b0c42746b20eef22dfc307224a1364ca3b5e1991
+deno 2.9.10 https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-apple-darwin.zip ca251cc3a3e5372d6e3e45fe897f618b85b810996d23397d5c07c2581e7d0b85

@@ -1,0 +1,6 @@
+{
+  "case": "Удалённое видео, №17",
+  "exitCode": 1,
+  "stderr": "ERROR: [youtube] Crd8hmWsxqQ: This video is unavailable\n",
+  "stdout": null
+}

@@ -1,0 +1,6 @@
+{
+  "case": "Для платных подписчиков канала, №20",
+  "exitCode": 1,
+  "stderr": "ERROR: [youtube] HzlZ2AYy7Fk: This video is available to this channel's members on level: Tested Premium (or any higher level). Join this channel to get access to members-only content and other exclusive perks.\n",
+  "stdout": null
+}

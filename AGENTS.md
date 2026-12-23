@@ -39,6 +39,12 @@
 
 ## Запуск и тесты
 
+Один раз скачать yt-dlp и Deno и собрать ffmpeg, они появятся в `downloads/helpers/`:
+
+```bash
+bash Helpers/prebuilt/fetch.sh && Helpers/ffmpeg/build.sh
+```
+
 Собрать приложение и открыть его:
 
 ```bash
@@ -49,6 +55,12 @@ scripts/build-app.sh && open build/Flownload.app
 
 ```bash
 scripts/test.sh
+```
+
+Запустить и те тесты, которым нужен интернет и настоящий YouTube:
+
+```bash
+FLOWNLOAD_ONLINE=1 scripts/test.sh
 ```
 
 Снять все экраны на двух языках и в двух темах, снимки появятся в `build/snapshots/`:

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- Flownload, вариант 2: слои капли складываются в стрелку -->
+<defs>
+<path id="base" d="M640.59 100C657.44 100 674.29 100 691.14 100.09C724.49 100.33 763.01 100.94 795.11 110.07A172.59 172.59 0 0 1 913.93 228.89C923.06 260.99 923.67 299.51 923.91 332.86C924 349.71 924 366.56 924 383.41L924 640.59C924 657.44 924 674.29 923.91 691.14C923.67 724.49 923.06 763.01 913.93 795.11A172.59 172.59 0 0 1 795.11 913.93C763.01 923.06 724.49 923.67 691.14 923.91C674.29 924 657.44 924 640.59 924L383.41 924C366.56 924 349.71 924 332.86 923.91C299.51 923.67 260.99 923.06 228.89 913.93A172.59 172.59 0 0 1 110.07 795.11C100.94 763.01 100.33 724.49 100.09 691.14C100 674.29 100 657.44 100 640.59L100 383.41C100 366.56 100 349.71 100.09 332.86C100.33 299.51 100.94 260.99 110.07 228.89A172.59 172.59 0 0 1 228.89 110.07C260.99 100.94 299.51 100.33 332.86 100.09C349.71 100 366.56 100 383.41 100Z"/>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924"><stop offset="0" stop-color="#8A6A3C" stop-opacity="0.05"/><stop offset="0.3" stop-color="#8A6A3C" stop-opacity="0.05"/><stop offset="0.75" stop-color="#8A6A3C" stop-opacity="0.05"/><stop offset="1" stop-color="#8A6A3C" stop-opacity="0.22"/></linearGradient>
+<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924"><stop offset="0" stop-color="#FFFCF6"/><stop offset="1" stop-color="#EEE2D1"/></linearGradient>
+<path id="l1" d="M512 171.5C519.3 171.5 526.4 174.2 531.9 179C533.8 180.7 535.2 182.3 536.7 184.4C540.1 189.3 543.1 194.6 546.3 199.7C552.7 209.9 559.1 220.1 565.6 230.3C585.6 261.9 606 293.3 627.4 323.9C658.2 368.2 693 411.2 718.4 458.8C750 517.9 761.8 582.2 744.3 647.7C733 689.7 710.3 728.4 679 758.6C634.5 801.5 573.9 826 512 826C450.1 826 389.5 801.5 345 758.6C313.7 728.4 291 689.7 279.7 647.7C262.2 582.2 274 517.9 305.6 458.8C331 411.2 365.8 368.2 396.6 323.9C418 293.3 438.4 261.9 458.4 230.3C464.9 220.1 471.3 209.9 477.7 199.7C480.9 194.6 483.9 189.3 487.3 184.4C488.8 182.3 490.2 180.7 492.1 179C497.6 174.2 504.7 171.5 512 171.5Z"/>
+<linearGradient id="c1" gradientUnits="userSpaceOnUse" x1="430" y1="172" x2="600" y2="826"><stop offset="0" stop-color="#52B7BE"/><stop offset="1" stop-color="#3092A0"/></linearGradient>
+<path id="l2" d="M512 241.7C529.4 241.7 544 252.7 554.8 265.4C574.4 288.5 592.8 330.2 607.2 358C619.4 381.6 631.9 405 644.8 428.2C653 442.8 661.5 457.3 670.9 471.3C692.4 503.4 716.7 531.4 723.3 570.9C728.6 603.1 720.7 635.4 706.9 664.5C696.1 687.4 681.7 708.6 664.7 727.3C626.8 768.9 569.7 804.1 512 804.1C454.3 804.1 397.2 768.9 359.3 727.3C342.3 708.6 327.9 687.4 317.1 664.5C303.3 635.4 295.4 603.1 300.7 570.9C307.3 531.4 331.6 503.4 353.1 471.3C362.5 457.3 371 442.8 379.2 428.2C392.1 405 404.6 381.6 416.8 358C431.2 330.2 449.6 288.5 469.2 265.4C480 252.7 494.6 241.7 512 241.7Z"/>
+<linearGradient id="c2" gradientUnits="userSpaceOnUse" x1="430" y1="172" x2="600" y2="826"><stop offset="0" stop-color="#298A9D"/><stop offset="1" stop-color="#196A80"/></linearGradient>
+<clipPath id="in2"><use href="#l2"/></clipPath>
+<path id="l3" d="M512 306.1C533.1 306.1 552.4 316.1 564.5 333.4C568.9 339.7 572.3 346.6 575.1 353.8C581.2 368.8 585.4 384.5 590.1 400C596.2 420.4 602.5 440.7 609.2 460.9C613.9 475.4 618.5 490.2 626.3 503.4C646.6 538.1 689.2 544.6 696.1 588.4C700.4 615.9 685.9 641.8 671.3 663.9C643.2 706.1 592 756.7 544.5 775.6C534.1 779.7 523.2 782.3 512 782.3C500.8 782.3 489.9 779.7 479.5 775.6C432 756.7 380.8 706.1 352.7 663.9C338.1 641.8 323.6 615.9 327.9 588.4C334.8 544.6 377.4 538.1 397.7 503.4C405.5 490.2 410.1 475.4 414.8 460.9C421.5 440.7 427.8 420.4 433.9 400C438.6 384.5 442.8 368.8 448.9 353.8C451.7 346.6 455.1 339.7 459.5 333.4C471.6 316.1 490.9 306.1 512 306.1Z"/>
+<linearGradient id="c3" gradientUnits="userSpaceOnUse" x1="430" y1="172" x2="600" y2="826"><stop offset="0" stop-color="#155D74"/><stop offset="1" stop-color="#0B3E54"/></linearGradient>
+<clipPath id="in3"><use href="#l3"/></clipPath>
+<path id="l4" d="M474 388L550 388C564.4 388 576 399.6 576 414L576 560C576 568.8 583.2 576 592 576L640.4 576C665.3 576 677.8 606.2 660.2 623.8L533.2 750.8C521.5 762.5 502.5 762.5 490.8 750.8L363.8 623.8C346.2 606.2 358.7 576 383.6 576L432 576C440.8 576 448 568.8 448 560L448 414C448 399.6 459.6 388 474 388Z"/>
+<linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="0" y1="388" x2="0" y2="772"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF5E6"/></linearGradient>
+</defs>
+
+<!-- тень значка -->
+<g transform="translate(0 10)" fill="#000" stroke="#000" stroke-linejoin="round">
+<use href="#base" stroke-width="47" opacity="0.0052"/>
+<use href="#base" stroke-width="40.5" opacity="0.0053"/>
+<use href="#base" stroke-width="36.3" opacity="0.0054"/>
+<use href="#base" stroke-width="33.1" opacity="0.0054"/>
+<use href="#base" stroke-width="30.5" opacity="0.0054"/>
+<use href="#base" stroke-width="28.3" opacity="0.0054"/>
+<use href="#base" stroke-width="26.3" opacity="0.0056"/>
+<use href="#base" stroke-width="24.3" opacity="0.0062"/>
+<use href="#base" stroke-width="22.3" opacity="0.0069"/>
+<use href="#base" stroke-width="20.3" opacity="0.0076"/>
+<use href="#base" stroke-width="18.3" opacity="0.0084"/>
+<use href="#base" stroke-width="16.3" opacity="0.0091"/>
+<use href="#base" stroke-width="14.2" opacity="0.0103"/>
+<use href="#base" stroke-width="12.1" opacity="0.0111"/>
+<use href="#base" stroke-width="10" opacity="0.0118"/>
+<use href="#base" stroke-width="7.9" opacity="0.0125"/>
+<use href="#base" stroke-width="5.8" opacity="0.0131"/>
+<use href="#base" stroke-width="3.7" opacity="0.0136"/>
+<use href="#base" stroke-width="1.7" opacity="0.0134"/>
+<use href="#base" stroke="none" transform="translate(0.2 0.2) scale(0.9996)" opacity="0.0136"/>
+<use href="#base" stroke="none" transform="translate(1.4 1.4) scale(0.9972)" opacity="0.0138"/>
+<use href="#base" stroke="none" transform="translate(2.7 2.7) scale(0.9948)" opacity="0.0139"/>
+<use href="#base" stroke="none" transform="translate(4 4) scale(0.9922)" opacity="0.0145"/>
+<use href="#base" stroke="none" transform="translate(5.3 5.3) scale(0.9897)" opacity="0.0143"/>
+<use href="#base" stroke="none" transform="translate(6.6 6.6) scale(0.9871)" opacity="0.0140"/>
+<use href="#base" stroke="none" transform="translate(7.9 7.9) scale(0.9846)" opacity="0.0136"/>
+<use href="#base" stroke="none" transform="translate(9.2 9.2) scale(0.9820)" opacity="0.0130"/>
+<use href="#base" stroke="none" transform="translate(10.4 10.4) scale(0.9796)" opacity="0.0118"/>
+<use href="#base" stroke="none" transform="translate(11.7 11.7) scale(0.9772)" opacity="0.0111"/>
+<use href="#base" stroke="none" transform="translate(12.9 12.9) scale(0.9748)" opacity="0.0104"/>
+<use href="#base" stroke="none" transform="translate(14.2 14.2) scale(0.9723)" opacity="0.0097"/>
+</g>
+
+<!-- фон -->
+<use href="#base" fill="url(#bg)"/>
+<!-- тень под каплей -->
+<g transform="translate(0 9)" fill="#5A3F1C" stroke="#5A3F1C" stroke-linejoin="round">
+  <g stroke-width="90" opacity="0.005"><use href="#l1"/></g>
+  <g stroke-width="80" opacity="0.002"><use href="#l1"/></g>
+  <g stroke-width="75" opacity="0.003"><use href="#l1"/></g>
+  <g stroke-width="70" opacity="0.004"><use href="#l1"/></g>
+  <g stroke-width="65" opacity="0.005"><use href="#l1"/></g>
+  <g stroke-width="60" opacity="0.006"><use href="#l1"/></g>
+  <g stroke-width="55" opacity="0.007"><use href="#l1"/></g>
+  <g stroke-width="50" opacity="0.008"><use href="#l1"/></g>
+  <g stroke-width="45" opacity="0.009"><use href="#l1"/></g>
+  <g stroke-width="40" opacity="0.011"><use href="#l1"/></g>
+  <g stroke-width="35" opacity="0.012"><use href="#l1"/></g>
+  <g stroke-width="30" opacity="0.014"><use href="#l1"/></g>
+  <g stroke-width="25" opacity="0.015"><use href="#l1"/></g>
+  <g stroke-width="20" opacity="0.017"><use href="#l1"/></g>
+  <g stroke-width="15" opacity="0.018"><use href="#l1"/></g>
+  <g stroke-width="10" opacity="0.019"><use href="#l1"/></g>
+  <g stroke-width="5" opacity="0.020"><use href="#l1"/></g>
+  <g stroke="none" opacity="0.010"><use href="#l1"/></g>
+</g>
+<!-- слои капли, каждый следующий глубже и ближе к стрелке -->
+<use href="#l1" fill="url(#c1)"/>
+<use href="#l2" fill="url(#c2)"/>
+<g clip-path="url(#in2)"><g transform="translate(0 7)" fill="none" stroke="#0C3B48"><use href="#l2" stroke-width="44" opacity="0.006"/><use href="#l2" stroke-width="40" opacity="0.004"/><use href="#l2" stroke-width="36" opacity="0.005"/><use href="#l2" stroke-width="32" opacity="0.008"/><use href="#l2" stroke-width="28" opacity="0.010"/><use href="#l2" stroke-width="24" opacity="0.014"/><use href="#l2" stroke-width="20" opacity="0.017"/><use href="#l2" stroke-width="16" opacity="0.021"/><use href="#l2" stroke-width="12" opacity="0.025"/><use href="#l2" stroke-width="8" opacity="0.028"/><use href="#l2" stroke-width="4" opacity="0.031"/></g></g>
+<use href="#l3" fill="url(#c3)"/>
+<g clip-path="url(#in3)"><g transform="translate(0 7)" fill="none" stroke="#0C3B48"><use href="#l3" stroke-width="44" opacity="0.006"/><use href="#l3" stroke-width="40" opacity="0.004"/><use href="#l3" stroke-width="36" opacity="0.005"/><use href="#l3" stroke-width="32" opacity="0.008"/><use href="#l3" stroke-width="28" opacity="0.010"/><use href="#l3" stroke-width="24" opacity="0.014"/><use href="#l3" stroke-width="20" opacity="0.017"/><use href="#l3" stroke-width="16" opacity="0.021"/><use href="#l3" stroke-width="12" opacity="0.025"/><use href="#l3" stroke-width="8" opacity="0.028"/><use href="#l3" stroke-width="4" opacity="0.031"/></g></g>
+<!-- стрелка -->
+<use href="#l4" fill="url(#paper)"/>
+<!-- тонкая кромка -->
+<path d="M641.38 101.5C658.09 101.5 674.81 101.5 691.53 101.59C724.61 101.82 762.81 102.44 794.66 111.49A171.2 171.2 0 0 1 912.51 229.34C921.56 261.19 922.18 299.39 922.41 332.47C922.5 349.19 922.5 365.91 922.5 382.62L922.5 641.38C922.5 658.09 922.5 674.81 922.41 691.53C922.18 724.61 921.56 762.81 912.51 794.66A171.2 171.2 0 0 1 794.66 912.51C762.81 921.56 724.61 922.18 691.53 922.41C674.81 922.5 658.09 922.5 641.38 922.5L382.62 922.5C365.91 922.5 349.19 922.5 332.47 922.41C299.39 922.18 261.19 921.56 229.34 912.51A171.2 171.2 0 0 1 111.49 794.66C102.44 762.81 101.82 724.61 101.59 691.53C101.5 674.81 101.5 658.09 101.5 641.38L101.5 382.62C101.5 365.91 101.5 349.19 101.59 332.47C101.82 299.39 102.44 261.19 111.49 229.34A171.2 171.2 0 0 1 229.34 111.49C261.19 102.44 299.39 101.82 332.47 101.59C349.19 101.5 365.91 101.5 382.62 101.5Z" fill="none" stroke="url(#edge)" stroke-width="3"/>
+</svg>

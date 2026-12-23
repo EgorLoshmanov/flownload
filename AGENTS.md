@@ -39,15 +39,25 @@
 
 ## Запуск и тесты
 
-Запускать пока нечего: проект появится в задаче 4. Тогда замени этот абзац проверенными командами сборки и запуска.
-
-Тесты запускай так:
+Собрать приложение и открыть его:
 
 ```bash
-swift test -Xswiftc -plugin-path -Xswiftc /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing
+scripts/build-app.sh && open build/Flownload.app
 ```
 
-Без этих параметров сборка тестов иногда падает с ошибкой `plugin for module 'TestingMacros' not found`. Это сбой инструмента, а не падение теста.
+Запустить все тесты:
+
+```bash
+scripts/test.sh
+```
+
+Снять все экраны на двух языках и в двух темах, снимки появятся в `build/snapshots/`:
+
+```bash
+scripts/snapshots.sh
+```
+
+Пользуйся этими командами, а не `swift build` и `swift test`. На Mac без полного Xcode им нужны особые параметры, иначе сборка иногда падает с ошибкой `plugin for module 'TestingMacros' not found`. Это сбой инструмента, а не падение теста.
 
 ## Без разрешения автора проекта нельзя
 

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Flownload</string>
+	<key>CFBundleDisplayName</key>
+	<string>Flownload</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.flownload.mac</string>
+	<key>CFBundleExecutable</key>
+	<string>Flownload</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__VERSION__</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ru</string>
+	</array>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSArchitecturePriority</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Flownload saves downloaded videos here.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Flownload saves downloaded videos to the folder you chose.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Flownload saves downloaded videos to the folder you chose.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Flownload saves downloaded videos to the folder you chose.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Flownload saves downloaded videos to the folder you chose.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+</dict>
+</plist>

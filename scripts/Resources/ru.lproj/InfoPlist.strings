@@ -1,0 +1,6 @@
+/* macOS показывает эти пояснения, когда спрашивает разрешение на доступ к папке. */
+"NSDownloadsFolderUsageDescription" = "Flownload сохраняет сюда скачанные видео.";
+"NSDesktopFolderUsageDescription" = "Flownload сохраняет скачанные видео в папку, которую вы выбрали.";
+"NSDocumentsFolderUsageDescription" = "Flownload сохраняет скачанные видео в папку, которую вы выбрали.";
+"NSRemovableVolumesUsageDescription" = "Flownload сохраняет скачанные видео в папку, которую вы выбрали.";
+"NSNetworkVolumesUsageDescription" = "Flownload сохраняет скачанные видео в папку, которую вы выбрали.";

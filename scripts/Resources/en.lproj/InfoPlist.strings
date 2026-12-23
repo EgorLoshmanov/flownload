@@ -1,0 +1,6 @@
+/* macOS shows these explanations when it asks for permission to use a folder. */
+"NSDownloadsFolderUsageDescription" = "Flownload saves downloaded videos here.";
+"NSDesktopFolderUsageDescription" = "Flownload saves downloaded videos to the folder you chose.";
+"NSDocumentsFolderUsageDescription" = "Flownload saves downloaded videos to the folder you chose.";
+"NSRemovableVolumesUsageDescription" = "Flownload saves downloaded videos to the folder you chose.";
+"NSNetworkVolumesUsageDescription" = "Flownload saves downloaded videos to the folder you chose.";

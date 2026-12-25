@@ -2,7 +2,7 @@
 
 Код самого Flownload распространяется по лицензии MIT, её текст лежит в файле `LICENSE` проекта.
 
-Внутри приложения есть готовые программы других авторов. Flownload запускает их отдельно и не меняет. У каждой своя лицензия, полные тексты лежат в папках рядом с этим файлом.
+Внутри приложения есть готовые программы других авторов. Flownload запускает их отдельно и не меняет, только одинаковые копии библиотеки Python внутри yt-dlp заменены ссылками на одну из них. У каждой программы своя лицензия, полные тексты лежат в папках рядом с этим файлом.
 
 | Программа | Версия | Лицензия | Исходный код этой версии |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@
 
 Flownload's own code is under the MIT License. Its text is in the project's `LICENSE` file.
 
-The app contains ready-made programs by other authors. Flownload runs them separately and does not change them. Each has its own license. The full texts are in the folders next to this file.
+The app contains ready-made programs by other authors. Flownload runs them separately and does not change them, except that identical copies of the Python library inside yt-dlp are replaced with links to one of them. Each program has its own license. The full texts are in the folders next to this file.
 
 | Program | Version | License | Source code of this version |
 | --- | --- | --- | --- |

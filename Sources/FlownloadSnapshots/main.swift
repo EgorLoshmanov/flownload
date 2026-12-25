@@ -10,6 +10,8 @@ import SwiftUI
 
 let folder = URL(filePath: CommandLine.arguments.dropFirst().first ?? "build/snapshots")
 let filters = CommandLine.arguments.dropFirst(2).prefix { !$0.hasPrefix("-") }
+/// Снимать окно с тенью, как его видно на экране. Нужно для картинок на странице GitHub.
+let withShadow = UserDefaults.standard.bool(forKey: "Shadow")
 
 /// Язык системных надписей выбирается при запуске, поэтому для каждого языка инструмент запускает сам себя ещё раз.
 func takeSnapshotsInEveryLanguage() throws {
@@ -22,7 +24,9 @@ func takeSnapshotsInEveryLanguage() throws {
     let copies = try AppLanguage.allCases.map { language in
         try Process.run(
             URL(filePath: CommandLine.arguments[0]),
-            arguments: [folder.path] + filters + ["-SnapshotLanguage", language.rawValue, "-AppleLanguages", "(\(language.rawValue))"]
+            arguments: [folder.path] + filters + [
+                "-SnapshotLanguage", language.rawValue, "-AppleLanguages", "(\(language.rawValue))", "-Shadow", withShadow ? "YES" : "NO",
+            ]
         )
     }
     copies.forEach { $0.waitUntilExit() }
@@ -47,7 +51,7 @@ func takeSnapshots(in language: AppLanguage) async throws {
             // Окно сжимается не сразу (см. ScreenChange), и обложка появляется чуть позже: ждём, пока всё успокоится.
             try await Task.sleep(for: .seconds(NSEvent.doubleClickInterval + 0.4))
             let file = folder.appending(path: "\(scene.name)-\(language.rawValue)-\(theme).png")
-            guard let picture = window.picture,
+            guard let picture = window.picture(withShadow: withShadow),
                   let data = NSBitmapImageRep(cgImage: picture).representation(using: .png, properties: [:])
             else {
                 print("Не удалось снять \(file.lastPathComponent)")

@@ -2,11 +2,13 @@ Source code of everything inside the yt-dlp 2026.12.12 program for macOS
 Исходный код всего, что входит в программу yt-dlp 2026.12.12 для macOS
 
 The ready-made program as a whole is distributed under the GNU GPL 3 or later (GPL-3.0.txt).
-Flownload uses the official yt-dlp release unchanged. The source code of each part, in exactly
+Flownload uses the official yt-dlp release. Its files are unchanged, only identical copies of the
+Python library are replaced with links to one of them. The source code of each part, in exactly
 the version used, is free to download at the addresses below.
 
 Готовая программа целиком распространяется по лицензии GNU GPL 3 или новее (GPL-3.0.txt).
-Flownload использует официальный выпуск yt-dlp без изменений. Исходный код каждой части ровно
+Flownload использует официальный выпуск yt-dlp. Его файлы не изменены, только одинаковые копии
+библиотеки Python заменены ссылками на одну из них. Исходный код каждой части ровно
 той версии, что внутри, можно бесплатно скачать по адресам ниже.
 
 yt-dlp 2026.12.12

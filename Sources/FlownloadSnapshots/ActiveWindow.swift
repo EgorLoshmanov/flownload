@@ -20,11 +20,11 @@ final class ActiveWindow: NSWindow {
 
     /// Снимает окно вместе с заголовком и системными эффектами. Разрешение на запись экрана для этого не нужно.
     /// Функция убрана из набора SDK, но в системе осталась, поэтому ищем её по имени.
-    var picture: CGImage? {
+    func picture(withShadow: Bool) -> CGImage? {
         typealias Capture = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
         guard let address = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CGWindowListCreateImage") else { return nil }
         let onlyThisWindow: UInt32 = 8
-        let withoutShadow: UInt32 = 1
-        return unsafeBitCast(address, to: Capture.self)(.null, onlyThisWindow, UInt32(windowNumber), withoutShadow)?.takeRetainedValue()
+        let withoutShadow: UInt32 = 1, usual: UInt32 = 0
+        return unsafeBitCast(address, to: Capture.self)(.null, onlyThisWindow, UInt32(windowNumber), withShadow ? usual : withoutShadow)?.takeRetainedValue()
     }
 }

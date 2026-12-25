@@ -69,7 +69,7 @@ scripts/test.sh
 FLOWNLOAD_ONLINE=1 scripts/test.sh
 ```
 
-Снять все экраны на двух языках и в двух темах, снимки появятся в `build/snapshots/`:
+Снять все экраны на двух языках и в двух темах, снимки появятся в `build/snapshots/`. С параметром `--readme` обновляются картинки для README.md:
 
 ```bash
 scripts/snapshots.sh

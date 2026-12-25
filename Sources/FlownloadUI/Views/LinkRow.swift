@@ -16,6 +16,7 @@ struct LinkRow: View {
             .textFieldStyle(.plain)
             .focused(focus, equals: .link)
             .onSubmit(model.confirm)
+            .background { WrongLinkSelector(text: model.linkText, answers: model.wrongLinks) }
 
             // На первом экране вставить ссылку — главное действие, дальше главной становится другая кнопка.
             if model.stage == .start {

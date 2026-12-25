@@ -42,6 +42,8 @@ public final class ScreenModel {
     public private(set) var stage = Stage.start
     /// Текст в поле для ссылки.
     public private(set) var linkText = ""
+    /// Сколько раз приложение ответило, что ссылка не подходит. Растёт, даже если сообщение осталось прежним.
+    public private(set) var wrongLinks = 0
 
     /// Стоит ли галочка «Преобразовать для QuickTime». Действует, только пока она видна.
     public var convertsForQuickTime = false
@@ -126,6 +128,7 @@ public final class ScreenModel {
         } catch {
             linkText = text.split(whereSeparator: \.isNewline).joined(separator: " ")
             answeredText = linkText
+            wrongLinks += 1
             fail(error, at: .readingLink)
         }
     }

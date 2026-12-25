@@ -32,10 +32,11 @@ struct ProgressRow: View {
         }
     }
 
-    /// Это две разные полосы: если менять долю у одной и той же, бегущая так и останется бегущей.
+    /// Это разные полосы. Если менять долю у одной и той же, бегущая так и останется бегущей,
+    /// а при переходе ко второму шагу полная полоса ещё секунду ехала бы назад.
     @ViewBuilder private var bar: some View {
         if let progress {
-            ProgressView(value: progress.fraction)
+            ProgressView(value: progress.fraction).id(progress.stage)
         } else {
             ProgressView().progressViewStyle(.linear)
         }

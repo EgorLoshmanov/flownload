@@ -1,11 +1,8 @@
 import FlownloadCore
 import Foundation
 
-/// Выдуманные видео для учебного режима и снимков.
-///
-/// Нужный случай открывается своей ссылкой: например, `https://youtu.be/demo-silent` — видео без звука.
-/// Подходят и настоящие ссылки из docs/test-videos.md: для каждой показано похожее выдуманное видео или та же ошибка.
-public nonisolated enum DemoVideo: CaseIterable {
+/// Выдуманные видео для снимков. У каждого своя ссылка, например `https://youtu.be/demo-silent`.
+nonisolated enum DemoVideo {
     /// Обычное видео, лучшее качество 1080p.
     case ordinary
     /// Девять качеств с 60 кадрами, часть из них QuickTime не открывает.
@@ -16,40 +13,19 @@ public nonisolated enum DemoVideo: CaseIterable {
     case silent
     /// Очень длинное название, нет обложки, а размеры неизвестны.
     case bare
-    /// Обычное видео, загрузка которого не удаётся.
-    case failing
 
-    /// Какое видео показать по ссылке. Незнакомая ссылка открывает обычное.
-    static func video(for link: VideoLink) throws(Problem) -> DemoVideo {
-        switch link.videoID {
-        case "demo-detail", "4MmIogL_xGw", "jgCx9JTahSU", "6uZBuqQasQk", "Yz2Ji5_ELHU": .detailed
-        case "demo-shorts", "-kxepo4v5ng", "7ZabnYTgkDU": .vertical
-        case "demo-silent": .silent
-        case "demo-nodata": .bare
-        case "demo-failed": .failing
-        case "demo-nowifi": throw .noInternet
-        case "Crd8hmWsxqQ": throw .unavailable
-        case "Hml7pTdWnf8": throw .privateVideo
-        case "HtVdAasjOgU": throw .ageRestricted
-        case "HzlZ2AYy7Fk": throw .membersOnly
-        case "yYr8q0y5Jfg": throw .paid
-        default: .ordinary
-        }
-    }
-
-    public var link: VideoLink {
+    var link: VideoLink {
         let code = switch self {
         case .ordinary: "demo-common"
         case .detailed: "demo-detail"
         case .vertical: "demo-shorts"
         case .silent: "demo-silent"
         case .bare: "demo-nodata"
-        case .failing: "demo-failed"
         }
         return VideoLink(videoID: code)
     }
 
-    @MainActor public func details(in language: AppLanguage) -> VideoDetails {
+    @MainActor func details(in language: AppLanguage) -> VideoDetails {
         let all = [
             quality("144p", 5_200_000), quality("240p", 10_800_000), quality("360p", 22_900_000), quality("480p", 41_600_000),
             quality("720p", 88_400_000), quality("1080p", 176_500_000),
@@ -71,7 +47,7 @@ public nonisolated enum DemoVideo: CaseIterable {
         }
 
         return switch self {
-        case .ordinary, .failing:
+        case .ordinary:
             details(DemoTexts.ordinary, 634, cover: .aurora, all, preselected: "1080p", audioBytes: 10_300_000, in: language)
         case .detailed:
             details(DemoTexts.detailed, 4_228, cover: .mountains, detailed, preselected: "1080p60", audioBytes: 68_400_000, in: language)

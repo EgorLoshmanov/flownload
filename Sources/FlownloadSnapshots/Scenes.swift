@@ -92,7 +92,7 @@ struct Scene {
     var services: ScreenServices {
         ScreenServices(
             video: service,
-            readLink: ScreenServices.demoLink,
+            readLink: LinkReader.videoLink,
             message: \.message,
             folder: { .downloadsDirectory },
             askForFolder: { _ in nil },

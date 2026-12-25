@@ -2,6 +2,9 @@ import SwiftUI
 
 /// Обложка видео. Пока она загружается или если её нет, на её месте серый прямоугольник.
 struct Cover: View {
+    /// Ничего не оставляет на диске: по обложкам было бы видно, какие видео открывал человек.
+    private static let session = URLSession(configuration: .ephemeral)
+
     let url: URL?
     @State private var image: NSImage?
 
@@ -27,7 +30,7 @@ struct Cover: View {
     }
 
     private static func load(_ url: URL?) async -> NSImage? {
-        guard let url, let (data, _) = try? await URLSession.shared.data(from: url) else { return nil }
+        guard let url, let (data, _) = try? await session.data(from: url) else { return nil }
         return NSImage(data: data)
     }
 }

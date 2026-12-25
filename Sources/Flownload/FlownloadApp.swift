@@ -1,4 +1,5 @@
 import AppKit
+import FlownloadCore
 import FlownloadUI
 import SwiftUI
 
@@ -18,13 +19,21 @@ struct FlownloadApp: App {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
-    // Пока настоящие части не готовы, окно работает на учебных данных. Заменить в задаче 15.
-    let model = ScreenModel(services: .demo())
+    let model: ScreenModel
+    private let parts = AppParts()
     private let menu = MenuKeeper()
+    /// Уборка остатков и обновление yt-dlp. Идут в фоне, пока приложение открыто.
+    private var upkeep: Task<Void, Never>?
+
+    override init() {
+        model = ScreenModel(services: .real(video: parts.video))
+        super.init()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSWindow.allowsAutomaticWindowTabbing = false
         menu.start()
+        upkeep = Task { await parts.keepInOrder() }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -34,8 +43,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// Окно исчезает сразу, а приложение закрывается, когда загрузка остановлена и временные файлы убраны (признак 4.3).
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         sender.windows.forEach { $0.orderOut(nil) }
+        upkeep?.cancel()
         Task {
             await model.shutDown()
+            await upkeep?.value
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        // Обычно хватает долей секунды. Но если зависло что-то снаружи, например сетевой диск, приложение всё равно закроется,
+        // а остатки уберёт следующий запуск.
+        Task {
+            try? await Task.sleep(for: .seconds(10))
             sender.reply(toApplicationShouldTerminate: true)
         }
         return .terminateLater

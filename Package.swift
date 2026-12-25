@@ -27,7 +27,8 @@ let package = Package(
         ),
         // Общие помощники тестов: пути проекта, временные папки, подставные программы.
         .target(name: "TestSupport", path: "Tests/TestSupport"),
-        .testTarget(name: "FlownloadCoreTests", dependencies: ["FlownloadCore", "TestSupport"]),
+        // Здесь же проверяется приложение целиком, поэтому нужно и окно.
+        .testTarget(name: "FlownloadCoreTests", dependencies: ["FlownloadCore", "FlownloadUI", "TestSupport"]),
         .testTarget(name: "FlownloadUITests", dependencies: ["FlownloadCore", "FlownloadUI", "TestSupport"]),
     ]
 )

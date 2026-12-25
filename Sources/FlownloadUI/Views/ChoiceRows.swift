@@ -55,6 +55,8 @@ private struct QualityTable: View {
         }
         .frame(height: 28 + 24 * CGFloat(qualities.count))
         .scrollBounceBehavior(.basedOnSize)
+        // Если на другой версии macOS строки окажутся выше, полоса подскажет, что список можно прокрутить.
+        .scrollIndicators(.automatic)
         .accessibilityLabel(ScreenTexts.quality.text(in: language))
     }
 }

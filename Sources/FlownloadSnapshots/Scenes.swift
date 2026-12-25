@@ -8,6 +8,7 @@ struct Scene {
     var service = StillVideoService()
     var isFirstLaunch = false
     var newRelease: AppRelease?
+    var folder = URL.downloadsDirectory
     /// Что сделал человек, чтобы окно оказалось в этом состоянии.
     let prepare: (ScreenModel) async -> Void
 
@@ -18,6 +19,7 @@ struct Scene {
             URL.downloadsDirectory.appending(path: "\(video.details(in: language).title.replacing(": ", with: " - ")) (\(quality)).mp4")
         }
         let half = DownloadProgress(stage: .downloading, fraction: 0.45, secondsLeft: 118)
+        let almost = DownloadProgress(stage: .downloading, fraction: 0.96, secondsLeft: 7)
         let converting = DownloadProgress(stage: .converting, fraction: 0.27, secondsLeft: 3_900)
 
         return [
@@ -42,6 +44,10 @@ struct Scene {
             Scene(name: "09-card-no-sound", service: .init(video: .success(video(.silent)))) { await $0.open(.silent) },
             Scene(name: "10-card-shorts", service: .init(video: .success(video(.vertical)))) { await $0.open(.vertical) },
             Scene(name: "11-card-long-title", service: .init(video: .success(video(.bare)))) { await $0.open(.bare) },
+            Scene(
+                name: "11-card-long-folder", service: .init(video: .success(video(.ordinary))),
+                folder: URL(filePath: "/Volumes/Диск/Видео из поездок по Кольскому полуострову, лето и осень 2026 года")
+            ) { await $0.open(.ordinary) },
             Scene(name: "12-download-start", service: .init(video: .success(video(.ordinary)))) {
                 await $0.open(.ordinary)
                 $0.download()
@@ -50,6 +56,12 @@ struct Scene {
             },
             Scene(name: "13-download", service: .init(video: .success(video(.ordinary)), progress: half)) {
                 await $0.open(.ordinary)
+                $0.download()
+            },
+            Scene(name: "14-almost-downloaded", service: .init(video: .success(video(.detailed)), progress: almost)) {
+                await $0.open(.detailed)
+                $0.quality = "2160p60"
+                $0.convertsForQuickTime = true
                 $0.download()
             },
             Scene(name: "14-converting", service: .init(video: .success(video(.detailed)), progress: converting)) {
@@ -66,7 +78,10 @@ struct Scene {
                 await $0.open(.bare)
                 $0.download()
             },
-            Scene(name: "17-error-link") { $0.paste("https://www.youtube.com/playlist?list=PL6B3937A5D230E335") },
+            Scene(name: "17-error-playlist") { $0.paste("https://www.youtube.com/playlist?list=PL6B3937A5D230E335") },
+            Scene(name: "17-error-no-link") { $0.paste("1080p") },
+            Scene(name: "17-error-other-site") { $0.paste("https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm") },
+            Scene(name: "17-error-not-video") { $0.paste("https://www.youtube.com/feed/history") },
             Scene(name: "18-error-no-internet", service: .init(video: .failure(.noInternet))) { await $0.open(.ordinary) },
             Scene(name: "19-error-bot-check", service: .init(video: .failure(.botCheck))) { await $0.open(.ordinary) },
             Scene(name: "20-error-download", service: .init(video: .success(video(.detailed)), file: .failure(.diskFull))) {
@@ -94,7 +109,7 @@ struct Scene {
             video: service,
             readLink: LinkReader.videoLink,
             message: \.message,
-            folder: { .downloadsDirectory },
+            folder: { folder },
             askForFolder: { _ in nil },
             rememberFolder: { _ in },
             showInFinder: { _ in },

@@ -29,6 +29,8 @@ public struct MainScreen: View {
                     }
                 }
                 .formStyle(.grouped)
+                // Иначе полоса мелькает, когда окно растёт, а если macOS показывает полосы всегда, остаётся насовсем.
+                .scrollIndicators(isTooHigh ? .automatic : .never)
                 // Прокрученная карточка не должна заезжать под заголовок окна.
                 .clipped()
                 message

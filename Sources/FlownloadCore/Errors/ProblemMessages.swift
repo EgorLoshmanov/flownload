@@ -5,7 +5,7 @@ extension Problem {
         // Ссылка
         case .noLink: ProblemMessage(
             title: Phrase(ru: "Здесь нет ссылки", en: "There’s no link here"),
-            advice: Phrase(ru: "Скопируйте адрес видео на YouTube и вставьте его.", en: "Copy the address of a YouTube video and paste it.")
+            advice: Phrase(ru: "Вставьте адрес видео на YouTube.", en: "Copy the address of a YouTube video and paste it.")
         )
         case .otherSite: ProblemMessage(
             title: Phrase(ru: "Это ссылка на другой сайт", en: "This link leads to another site"),
@@ -17,7 +17,7 @@ extension Problem {
         )
         case .notVideo: ProblemMessage(
             title: Phrase(ru: "По этой ссылке нет видео", en: "This link doesn’t lead to a video"),
-            advice: Phrase(ru: "Откройте видео на YouTube и скопируйте его адрес.", en: "Open a video on YouTube and copy its address.")
+            advice: Phrase(ru: "Откройте само видео и скопируйте адрес.", en: "Open a video on YouTube and copy its address.")
         )
 
         // Видео
@@ -64,7 +64,7 @@ extension Problem {
         case .live: ProblemMessage(
             title: Phrase(ru: "Эфир или премьера ещё не закончились", en: "This stream or premiere isn’t over yet"),
             advice: Phrase(
-                ru: "Скачать видео можно будет, когда появится запись.",
+                ru: "Скачать видео можно будет в записи.",
                 en: "You can download the video once the recording is available."
             )
         )
@@ -101,8 +101,8 @@ extension Problem {
             title: Phrase(ru: "Что-то пошло не так", en: "Something went wrong"),
             // Чаще всего это значит, что YouTube изменился, а yt-dlp ещё не обновился.
             advice: Phrase(
-                ru: "Попробуйте ещё раз. Если не поможет, повторите завтра: приложение обновится само.",
-                en: "Try again. If that doesn’t help, come back tomorrow: the app will update itself."
+                ru: "Попробуйте ещё раз. Если не поможет, повторите завтра: исправления приходят сами.",
+                en: "Try again. If that doesn’t help, come back tomorrow: fixes arrive automatically."
             )
         )
         }

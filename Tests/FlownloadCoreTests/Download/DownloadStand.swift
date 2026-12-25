@@ -107,7 +107,7 @@ final class DownloadStand: Sendable {
 
         for (name, formats) in [("answer-1.json", formats), ("answer.json", next ?? formats)] {
             let answer: [String: Any] = [
-                "id": link.videoID, "title": Self.title, "duration": 2, "extractor": "youtube", "extractor_key": "Youtube",
+                "id": "VIDEO", "title": Self.title, "duration": 2, "extractor": "youtube", "extractor_key": "Youtube",
                 "webpage_url": link.url.absoluteString, "formats": formats.map { $0.fields(from: server.url) },
             ]
             try JSONSerialization.data(withJSONObject: answer, options: .withoutEscapingSlashes).write(to: place.appending(path: name))
@@ -118,11 +118,12 @@ final class DownloadStand: Sendable {
             cd '\(place.path)'
             export https_proxy=http://127.0.0.1:1
             [[ " $* " == *" -J "* ]] || exec "$@"
-            echo "${@: -1}" >> questions
+            address="${@: -1}"
+            echo "$address" >> questions
             number=$(($(wc -l < questions)))
             \(question)
             [ -e answer-$number.json ] && file=answer-$number.json || file=answer.json
-            sed "s|/ANSWER/|/$number/|g" $file
+            sed "s|/ANSWER/|/$number/|g; s|\"VIDEO\"|\"${address: -11}\"|" $file
             """)
         programs = try RealPrograms(in: temporary, launcher: "/bin/bash '\(launcher.path)'")
 

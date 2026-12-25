@@ -26,7 +26,11 @@ public struct VideoDownloader: VideoService {
 
     public func details(for link: VideoLink) async throws -> VideoDetails {
         try await explainingFailures {
-            VideoDetails(link: link, answer: try await ask(about: link))
+            let video = VideoDetails(link: link, answer: try await ask(about: link))
+            if video.qualities.isEmpty, video.audioFormatID == nil {
+                throw Problem.unexpected(details: "В ответе YouTube нет ни картинки, ни звука")
+            }
+            return video
         }
     }
 
@@ -47,14 +51,20 @@ public struct VideoDownloader: VideoService {
         }
 
         onProgress(DownloadProgress(stage: .downloading, fraction: 0, secondsLeft: nil))
-        return try await explainingFailures {
-            try await workFolders.use(near: request.folder) { work in
-                let (plan, parts) = try await loadParts(of: request, to: work, onProgress: onProgress)
-                let file = try await makeFile(
-                    from: parts, by: plan, seconds: request.video.seconds, in: work, onProgress: onProgress
-                )
-                return try save(file, for: request, in: folder)
+        do {
+            return try await explainingFailures {
+                try await workFolders.use(near: request.folder) { work in
+                    let (plan, parts) = try await loadParts(of: request, to: work, onProgress: onProgress)
+                    let file = try await makeFile(
+                        from: parts, by: plan, seconds: request.video.seconds, in: work, onProgress: onProgress
+                    )
+                    return try save(file, for: request, in: folder)
+                }
             }
+        } catch Problem.unexpected(let details) {
+            // Если посреди загрузки вынуть флешку, yt-dlp и ffmpeg скажут об этом каждый по-своему. Проще проверить саму папку.
+            try folder.check()
+            throw Problem.unexpected(details: details)
         }
     }
 
@@ -133,16 +143,17 @@ public struct VideoDownloader: VideoService {
 
     private func ask(about link: VideoLink) async throws -> YtDlpAnswer {
         let answer = try await ytDlp.answer(for: link)
+        try answer.check(for: link)
         lastAnswer.withLock { $0 = (link, answer) }
         return answer
     }
 
-    /// Переводит ошибку yt-dlp в `Problem`.
+    /// Превращает ошибку yt-dlp в `Problem`.
     private func explainingFailures<Value>(_ work: () async throws -> Value) async throws -> Value {
         do {
             return try await work()
         } catch let failure as YtDlpFailure {
-            throw Problem.unexpected(details: failure.message)
+            throw Problem(failure)
         }
     }
 }

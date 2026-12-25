@@ -73,15 +73,27 @@ struct Scene {
                 await $0.open(.detailed)
                 $0.download()
             },
+            lookupError("unavailable", .unavailable), lookupError("private", .privateVideo),
+            lookupError("age", .ageRestricted), lookupError("members", .membersOnly), lookupError("paid", .paid),
+            lookupError("country", .blockedInCountry), lookupError("live", .live),
+            lookupError("unexpected", .unexpected(details: "")),
+            Scene(name: "20-error-folder", service: .init(video: .success(video(.ordinary)), file: .failure(.folderUnavailable))) {
+                await $0.open(.ordinary)
+                $0.download()
+            },
             Scene(name: "21-new-version", newRelease: AppRelease(version: "1.1.0", page: URL(string: "https://github.com")!)) { _ in },
         ]
+    }
+
+    private static func lookupError(_ name: String, _ problem: Problem) -> Scene {
+        Scene(name: "19-error-\(name)", service: .init(video: .failure(problem))) { await $0.open(.ordinary) }
     }
 
     var services: ScreenServices {
         ScreenServices(
             video: service,
             readLink: ScreenServices.demoLink,
-            message: ScreenServices.demoMessage,
+            message: \.message,
             folder: { .downloadsDirectory },
             askForFolder: { _ in nil },
             rememberFolder: { _ in },

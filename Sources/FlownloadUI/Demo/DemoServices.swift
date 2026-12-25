@@ -9,7 +9,7 @@ extension ScreenServices {
         return ScreenServices(
             video: DemoVideoService(language: language),
             readLink: demoLink,
-            message: DemoTexts.message,
+            message: \.message,
             folder: { folder },
             askForFolder: { await SystemActions.askForFolder(insteadOf: $0, in: language) },
             rememberFolder: { folder = $0 },
@@ -32,10 +32,5 @@ extension ScreenServices {
             throw text.contains("list=") ? Problem.playlist : Problem.notVideo
         }
         return VideoLink(videoID: String(match.1))
-    }
-
-    /// Учебное сообщение об ошибке.
-    public static func demoMessage(for problem: Problem) -> ProblemMessage {
-        DemoTexts.message(for: problem)
     }
 }

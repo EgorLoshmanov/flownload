@@ -44,6 +44,32 @@ public struct SaveFolder: Sendable {
         }
     }
 
+    /// Удаляет временные файлы, которые остались, потому что компьютер выключился посреди сохранения.
+    func removeLeftovers() {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: url.path)) ?? []
+        for name in names where name.hasPrefix(Self.temporaryPrefix) {
+            let path = url.path + "/" + name
+            var file = stat()
+            // Файлом, который изменился недавно, может пользоваться вторая открытая копия приложения.
+            // Папку с таким именем создало не приложение, и `unlink` её не тронет.
+            if lstat(path, &file) == 0, time(nil) - file.st_mtimespec.tv_sec > 3600 { unlink(path) }
+        }
+    }
+
+    /// Убеждается, что на диске поместятся файлы таких размеров. Иначе бросает `Problem.diskFull`,
+    /// а если такие большие файлы диск не хранит вообще, то `.folderUnavailable`: поможет только другая папка.
+    func checkRoom(for files: [Int64]) throws(Problem) {
+        let disk = try? URL(filePath: url.path).resourceValues(forKeys: [
+            .volumeMaximumFileSizeKey, .volumeAvailableCapacityKey, .volumeAvailableCapacityForImportantUsageKey,
+        ])
+        // Например, на флешку с FAT32 не записать файл от 4 ГБ.
+        if let limit = disk?.volumeMaximumFileSize, limit > 0, files.contains(where: { $0 > limit }) { throw .folderUnavailable }
+        // Второе число учитывает то, что macOS удалит сама, если понадобится место. Но для флешек оно всегда равно нулю.
+        let free = max(Int64(disk?.volumeAvailableCapacity ?? 0), disk?.volumeAvailableCapacityForImportantUsage ?? 0)
+        // Нули в обоих числах означают, что о диске ничего не известно.
+        if free > 0, files.reduce(0, +) > free { throw .diskFull }
+    }
+
     /// Переносит файл внутри диска под первое свободное имя.
     private func move(_ file: String, as name: String) throws -> URL {
         var name = name
@@ -99,7 +125,7 @@ public struct SaveFolder: Sendable {
 
     /// Начало имени у всех временных файлов в папке человека: у пробного из `check()` и у недописанной копии из `save(_:as:)`.
     /// Точка прячет их в Finder. После ошибки и отмены они удаляются сами, но если компьютер внезапно выключится
-    /// или диск отключат посреди копирования, файл останется. По этому началу его узнают и уберут при запуске приложения.
+    /// или диск отключат посреди копирования, файл останется. По этому началу его узнает `removeLeftovers()`.
     static let temporaryPrefix = ".flownload-"
 
     private func temporaryPath() -> String {

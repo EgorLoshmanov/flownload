@@ -7,7 +7,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>Flownload</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.flownload.mac</string>
+	<string>io.github.egorloshmanov.flownload</string>
 	<key>CFBundleExecutable</key>
 	<string>Flownload</string>
 	<key>CFBundleIconFile</key>
@@ -18,6 +18,9 @@
 	<string>__VERSION__</string>
 	<key>CFBundleVersion</key>
 	<string>__VERSION__</string>
+	<!-- Владелец и название проекта на GitHub. На этой странице приложение узнаёт, вышла ли новая версия. -->
+	<key>FlownloadRepository</key>
+	<string>EgorLoshmanov/flownload</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleLocalizations</key>

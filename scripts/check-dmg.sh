@@ -42,9 +42,10 @@ passed "На диске приложение и ссылка на «Програ
 property() { plutil -extract "$1" raw "$app/Contents/Info.plist"; }
 [[ "$(property CFBundleShortVersionString)" == "$(cat scripts/version.txt)" ]] || problem "версия приложения не та, что в scripts/version.txt."
 [[ "$(property LSMinimumSystemVersion)" == 14.0 ]] || problem "приложение рассчитано не на macOS 14."
+[[ "$(property FlownloadRepository)" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]] || problem "не записана страница на GitHub, и приложение не узнает о новой версии."
 iconutil -c iconset "$resources/AppIcon.icns" -o "$work/icon.iconset" 2>/dev/null || true
 [[ "$(ls "$work/icon.iconset" 2>/dev/null | wc -l)" -eq 10 ]] || problem "у значка есть не все размеры."
-passed "Версия $(property CFBundleShortVersionString), macOS 14 и новее, значок во всех размерах."
+passed "Версия $(property CFBundleShortVersionString), macOS 14 и новее, значок во всех размерах. Страница: github.com/$(property FlownloadRepository)."
 
 codesign --verify --deep --strict "$app" 2>/dev/null || problem "подпись приложения не сходится."
 count=0

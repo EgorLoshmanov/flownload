@@ -51,6 +51,12 @@ bash Helpers/prebuilt/fetch.sh && Helpers/ffmpeg/build.sh
 scripts/build-app.sh && open build/Flownload.app
 ```
 
+Собрать файл для скачивания `build/Flownload.dmg` и проверить его:
+
+```bash
+scripts/build-dmg.sh
+```
+
 Запустить все тесты:
 
 ```bash
